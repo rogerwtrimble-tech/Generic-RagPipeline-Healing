@@ -1,0 +1,35 @@
+﻿patent_ingestion_v2.py now saves text chunks to Parquet files in patents_store/ and only stores IDs/Metadata in ChromaDB.
+rag_langgraph.py retrieves the text from the Parquet files using the IDs returned by ChromaDB.
+I verified this by re-ingesting the patents and 
+running a test query. The retrieval logs confirm that 
+text is being "hydrated" from the Parquet files.
+
+# Windows Python Environment
+python -m venv ragenv
+.\ragenv\Scripts\activate
+(in macbook do below)
+source ./ragpipeenv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+
+# Run Ingestion (Hybrid Stack)
+# Ensure Ollama is running (`ollama serve`)
+# Pull LLM:
+# ollama pull qwen3
+
+rm -rf chroma_patents patents_store ./data/ChromaDB
+
+rm -rf data/patents_store data/chroma_db flashrank_cache conversation_memory reports
+System-Level Cache (Optional)
+The Embedding Models (e.g., all-MiniLM-L6-v2) are stored in your user's home directory by HuggingFace. You usually do not need to delete this unless you want to force a re-download of the model weights.
+
+Location: ~/.cache/huggingface/hub
+
+python3 app.py ingest --file ./patents
+python3 app.py query --query 'Summarize the "SUMMARY OF THE INVENTION" sections in each of the documents'
+
+
+
+ollama ps to check which model is being run
+
+
