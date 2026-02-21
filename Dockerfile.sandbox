@@ -1,0 +1,24 @@
+# Docker sandbox for safe code execution
+# Provides isolated environment with resource limits
+
+FROM python:3.11-slim
+
+# Create non-root user for security
+RUN useradd -m -u 1000 sandbox && \
+    mkdir -p /workspace && \
+    chown -R sandbox:sandbox /workspace
+
+# Install pytest and common testing libraries
+RUN pip install --no-cache-dir \
+    pytest \
+    pytest-timeout \
+    pytest-cov
+
+# Set working directory
+WORKDIR /workspace
+
+# Switch to non-root user
+USER sandbox
+
+# Default command
+CMD ["/bin/bash"]

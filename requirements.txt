@@ -17,8 +17,16 @@ pyarrow
 # PDF ingestion
 pypdf
 
+# Self-Healing Agent Dependencies
+langgraph>=0.2.0
+docker>=7.0.0
+
+# Testing
+pytest>=8.0.0
+pytest-timeout
+pytest-cov
+
 # --- Unused in active codebase (legacy only) ---
-# langgraph
 # langchain
 # dspy-ai>=2.5.2
 # tqdm
